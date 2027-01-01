@@ -33,6 +33,11 @@ A web-based application developed to help students manage their skills, internsh
 - Visual Studio Code
 - Python
 - GitHub
+## Live Demo
+
+[Click here to view the website]( https://smart-student-internship-portfolio-bxha.onrender.com)
+
+
 
 ## Project Purpose
 To provide a centralized platform for students to maintain and manage their professional skill portfolios and internship information.
