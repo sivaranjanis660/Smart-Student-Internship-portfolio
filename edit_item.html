@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Details</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f5fa;
+            padding: 30px;
+        }
+        .box {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        input, textarea {
+            width: 95%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button {
+            background: #243b64;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+<h2>Edit {{ item_type|title }}</h2>
+
+{% if item_type == 'skill' %}
+
+<form method="POST">
+    <label>Skill Name</label>
+    <input name="skill_name"
+           value="{{ item['skill_name'] }}" required>
+    <button type="submit">Save Changes</button>
+</form>
+
+{% elif item_type == 'project' %}
+
+<form method="POST">
+    <label>Project Name</label>
+    <input name="project_name"
+           value="{{ item['project_name'] }}" required>
+
+    <label>Description</label>
+    <textarea name="description" required>{{ item['description'] }}</textarea>
+
+    <label>Technology</label>
+    <input name="technology"
+           value="{{ item['technology'] }}" required>
+
+    <button type="submit">Save Changes</button>
+</form>
+
+{% elif item_type == 'internship' %}
+
+<form method="POST">
+    <label>Company</label>
+    <input name="company"
+           value="{{ item['company'] }}" required>
+
+    <label>Role</label>
+    <input name="role"
+           value="{{ item['role'] }}" required>
+
+    <label>Duration</label>
+    <input name="duration"
+           value="{{ item['duration'] }}" required>
+
+    <button type="submit">Save Changes</button>
+</form>
+
+{% endif %}
+
+<p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+
+</div>
+</body>
+</html>

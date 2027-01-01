@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portfolio | Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #dbeafe, #eff6ff, #e0e7ff);
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 540px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(30, 64, 175, 0.12);
+        }
+
+        .left {
+            background: linear-gradient(145deg, #142b4a, #2563eb);
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .left h1 {
+            font-size: 32px;
+            margin-bottom: 18px;
+            line-height: 1.3;
+        }
+
+        .left p {
+            color: #dbeafe;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .features {
+            margin-top: 30px;
+            line-height: 2.5;
+            color: #eff6ff;
+        }
+
+        .right {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right h2 {
+            font-size: 28px;
+            color: #142b4a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            color: #334155;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .login-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 22px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .register a {
+            color: #2563eb;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .admin-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #475569;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .admin-link:hover {
+            color: #2563eb;
+        }
+
+        .flash {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 11px;
+            border-radius: 7px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .left {
+                padding: 35px 25px;
+            }
+
+            .left h1 {
+                font-size: 25px;
+            }
+
+            .right {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <section class="left">
+
+            <h1>Smart Student Internship & Skill Portfolio</h1>
+
+            <p>
+                Build your professional profile, manage your skills,
+                showcase internships and maintain your certificates
+                in one place.
+            </p>
+
+            <div class="features">
+                ✓ Manage your skills<br>
+                ✓ Track your internships<br>
+                ✓ Store your certificates<br>
+                ✓ Build your student portfolio
+            </div>
+
+        </section>
+
+        <section class="right">
+
+            <h2>Welcome Back!</h2>
+
+            <p class="subtitle">
+                Login to access your student portfolio.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('student_login') }}">
+
+                <label>Email Address</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" class="login-btn">
+                    Student Login
+                </button>
+
+            </form>
+
+            <div class="register">
+                Don't have an account?
+                <a href="{{ url_for('register') }}">Register Here</a>
+            </div>
+
+            <a href="{{ url_for('admin_login') }}" class="admin-link">
+                Login as Administrator →
+            </a>
+
+        </section>
+
+    </div>
+
+</body>
+</html>
+

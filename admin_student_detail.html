@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details - Admin</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f1f5fb;
+            color: #26364b;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            position: fixed;
+            background: #142d4e;
+            padding: 28px 18px;
+            color: white;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+            margin: 0 0 40px 10px;
+        }
+
+        .brand span {
+            color: #70b8ff;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            color: #d5e2f1;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #285581;
+            color: white;
+        }
+
+        .logout {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+            color: #ffcccc;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 30px 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 12px;
+        }
+
+        .topbar h2 {
+            color: #193c62;
+            font-size: 24px;
+        }
+
+        .back {
+            text-decoration: none;
+            background: #e8f2ff;
+            color: #2463a0;
+            padding: 10px 15px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .profile-header {
+            background: linear-gradient(120deg, #174a7e, #3987c7);
+            color: white;
+            border-radius: 14px;
+            padding: 28px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 24px;
+        }
+
+        .photo {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: white;
+            border: 3px solid rgba(255,255,255,0.7);
+        }
+
+        .initial {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            background: white;
+            color: #2463a0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .profile-header h2 {
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .profile-header p {
+            color: #e0efff;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .section {
+            background: white;
+            padding: 24px;
+            border-radius: 13px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 15px rgba(30,60,90,0.05);
+        }
+
+        .section h3 {
+            color: #204b76;
+            font-size: 18px;
+            margin-bottom: 19px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .detail {
+            background: #f6f9fd;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail label {
+            display: block;
+            color: #8092a6;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .detail p {
+            color: #304c6b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            background: #eaf3ff;
+            color: #245b94;
+            padding: 9px 14px;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .record-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .record {
+            background: #fbfdff;
+            border: 1px solid #e3ebf4;
+            padding: 17px;
+            border-radius: 9px;
+        }
+
+        .record h4 {
+            color: #28547e;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .record p {
+            color: #71849a;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .empty {
+            color: #899bad;
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b5;
+            font-size: 12px;
+            padding: 20px;
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logout {
+                position: static;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .details-grid,
+            .record-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            Admin<span>Panel</span>
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="nav-link">
+            ▣ Dashboard
+        </a>
+
+        <a href="{{ url_for('admin_students') }}"
+           class="nav-link active">
+            ◉ Manage Students
+        </a>
+
+        <a href="{{ url_for('logout') }}"
+           class="nav-link logout">
+            ⇥ Logout
+        </a>
+
+    </aside>
+
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <h2>Student Profile Details</h2>
+
+            <a href="{{ url_for('admin_students') }}"
+               class="back">
+                ← Back to Students
+            </a>
+
+        </div>
+
+
+        <!-- PROFILE HEADER -->
+
+        <div class="profile-header">
+
+            {% if student.photo %}
+
+                <img
+                    src="{{ url_for('static', filename='uploads/' + student.photo) }}"
+                    class="photo"
+                    alt="Student Photo"
+                >
+
+            {% else %}
+
+                <div class="initial">
+                    {{ student.name[0]|upper }}
+                </div>
+
+            {% endif %}
+
+
+            <div>
+
+                <h2>{{ student.name }}</h2>
+
+                <p>{{ student.email }}</p>
+
+                <p>Student ID: #{{ student.id }}</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PERSONAL DETAILS -->
+
+        <section class="section">
+
+            <h3>Personal & Academic Information</h3>
+
+            <div class="details-grid">
+
+                <div class="detail">
+                    <label>Full Name</label>
+                    <p>{{ student.name }}</p>
+                </div>
+
+                <div class="detail">
+                    <label>Email Address</label>
+                    <p>{{ student.email }}</p>
+                </div>
+
+                <div class="detail">
+                    <label>Phone Number</label>
+                    <p>{{ student.phone or 'Not added' }}</p>
+                </div>
+
+                <div class="detail">
+                    <label>Department</label>
+                    <p>{{ student.department or 'Not added' }}</p>
+                </div>
+
+                <div class="detail">
+                    <label>Academic Year</label>
+                    <p>{{ student.year or 'Not added' }}</p>
+                </div>
+
+                <div class="detail">
+                    <label>Student ID</label>
+                    <p>{{ student.id }}</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SKILLS -->
+
+        <section class="section">
+
+            <h3>Technical Skills</h3>
+
+            {% if skills %}
+
+                <div class="skills">
+
+                    {% for skill in skills %}
+
+                        <span class="skill">
+                            {{ skill.skill_name }}
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p class="empty">
+                    No skills added by this student.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- INTERNSHIPS -->
+
+        <section class="section">
+
+            <h3>Internship Experience</h3>
+
+            {% if internships %}
+
+                <div class="record-grid">
+
+                    {% for internship in internships %}
+
+                        <div class="record">
+
+                            <h4>{{ internship.company }}</h4>
+
+                            <p>
+                                <strong>Role:</strong>
+                                {{ internship.role or 'Not specified' }}
+                            </p>
+
+                            <p>
+                                <strong>Duration:</strong>
+                                {{ internship.duration or 'Not specified' }}
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p class="empty">
+                    No internship details added.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- CERTIFICATES -->
+
+        <section class="section">
+
+            <h3>Certifications</h3>
+
+            {% if certificates %}
+
+                <div class="record-grid">
+
+                    {% for certificate in certificates %}
+
+                        <div class="record">
+
+                            <h4>
+                                {{ certificate.certificate_name }}
+                            </h4>
+
+                            <p>
+                                <strong>Issuer:</strong>
+                                {{ certificate.issuer or 'Not specified' }}
+                            </p>
+
+                            <p>
+                                <strong>Year:</strong>
+                                {{ certificate.year or 'Not specified' }}
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p class="empty">
+                    No certificates added.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <div class="footer">
+            © 2026 Student Portfolio Management System
+            | Admin Panel
+        </div>
+
+    </main>
+
+</body>
+</html>

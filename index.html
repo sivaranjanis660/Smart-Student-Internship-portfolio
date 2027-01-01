@@ -1,0 +1,674 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Student Portfolio Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #eaf1ff;
+            color: #1e3155;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            background: #dce8ff;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(36, 59, 100, 0.10);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #183b78;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #29477e;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #6388db;
+        }
+
+        .nav-links .nav-register {
+            background: #29477e;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 7px;
+        }
+
+        .nav-links .nav-register:hover {
+            background: #527ed0;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 570px;
+            padding: 85px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 45px;
+            flex-wrap: wrap;
+            background: linear-gradient(
+                120deg,
+                #dce8ff,
+                #c5d8fa,
+                #e5eaff
+            );
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #c4d8ff;
+            color: #294d91;
+            padding: 10px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 22px;
+            color: #1d3155;
+        }
+
+        .highlight {
+            color: #4778d0;
+        }
+
+        .hero-content p {
+            color: #526887;
+            line-height: 1.9;
+            font-size: 16px;
+            max-width: 550px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-weight: 700;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: #29477e;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #527ed0;
+            transform: translateY(-3px);
+        }
+
+        .secondary {
+            border: 2px solid #29477e;
+            color: #29477e;
+        }
+
+        .secondary:hover {
+            background: #29477e;
+            color: white;
+        }
+
+        /* HERO VISUAL */
+
+        .hero-visual {
+            flex: 1;
+            min-width: 280px;
+            max-width: 460px;
+            min-height: 350px;
+            border-radius: 25px;
+            background: linear-gradient(
+                145deg,
+                #183b78,
+                #527ed0,
+                #7899e8
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 35px;
+            color: white;
+            box-shadow: 0 20px 45px rgba(41,71,126,0.20);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-visual::before {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.10);
+            top: -80px;
+            right: -60px;
+        }
+
+        .graduation-icons {
+            font-size: 75px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .hero-visual h2 {
+            font-size: 25px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .hero-visual p {
+            color: #e2eaff;
+            line-height: 1.7;
+            position: relative;
+        }
+
+        .journey-label {
+            margin-top: 25px;
+            background: rgba(255,255,255,0.15);
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        /* COMMON SECTION */
+
+        .section-heading {
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: #20375f;
+        }
+
+        .subtitle {
+            color: #637895;
+            margin-bottom: 45px;
+            line-height: 1.7;
+        }
+
+        /* CAREER JOURNEY */
+
+        .journey {
+            padding: 75px 8%;
+            text-align: center;
+            background: linear-gradient(
+                135deg,
+                #eaf1ff,
+                #dce8ff
+            );
+        }
+
+        .journey-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .journey-card {
+            padding: 30px 18px;
+            background: linear-gradient(
+                145deg,
+                #f8faff,
+                #d4e3ff
+            );
+            border: 1px solid #c7d9fa;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .journey-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(40,65,110,0.12);
+        }
+
+        .journey-icon {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .journey-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #29477e;
+        }
+
+        .journey-card p {
+            color: #637895;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 75px 8%;
+            text-align: center;
+            background: linear-gradient(
+                135deg,
+                #d5e3ff,
+                #e8efff,
+                #cbdcff
+            );
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: linear-gradient(
+                145deg,
+                #f8faff,
+                #dce8ff
+            );
+            padding: 30px 22px;
+            border-radius: 14px;
+            text-align: left;
+            border: 1px solid #cbdcff;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(40,65,110,0.12);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+            color: #263e68;
+        }
+
+        .feature-card p {
+            color: #637895;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* CALL TO ACTION */
+
+        .cta {
+            margin: 65px 8%;
+            padding: 55px 25px;
+            border-radius: 20px;
+            background: linear-gradient(
+                120deg,
+                #183b78,
+                #527ed0,
+                #7899e8
+            );
+            color: white;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(41,71,126,0.15);
+        }
+
+        .cta h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #e3eaff;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .cta a {
+            display: inline-block;
+            background: #eaf1ff;
+            color: #29477e;
+            padding: 14px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .cta a:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #183b78;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 850px) {
+            .journey-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 13px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 55px 7%;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            .hero-visual {
+                min-height: 300px;
+            }
+
+            .journey-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                font-size: 26px;
+            }
+
+            .cta h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <div class="logo">🎓 Student Portfolio</div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#journey">Career Journey</a>
+            <a href="#features">Features</a>
+            <a href="{{ url_for('login') }}">Login</a>
+
+            <a class="nav-register"
+               href="{{ url_for('register') }}">Register</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="tag">
+                YOUR JOURNEY FROM CAMPUS TO CAREER
+            </span>
+
+            <h1>
+                From <span class="highlight">Graduation</span>
+                to Your Dream Career
+            </h1>
+
+            <p>
+                Your achievements deserve a place. Manage your personal
+                profile, technical skills, internships and certifications
+                in one platform. Build your portfolio and take the next
+                step towards your professional future.
+            </p>
+
+            <a href="{{ url_for('register') }}"
+               class="btn primary">
+                Create Your Portfolio →
+            </a>
+
+            <a href="{{ url_for('login') }}"
+               class="btn secondary">
+                Student Login
+            </a>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="graduation-icons">🎓 🚀</div>
+
+            <h2>Your Future Starts Here!</h2>
+
+            <p>
+                Learn new skills, gain experience, showcase your
+                achievements and move confidently towards your career.
+            </p>
+
+            <div class="journey-label">
+                Graduation • Skills • Internship • Career
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CAREER JOURNEY -->
+
+    <section class="journey" id="journey">
+
+        <h2 class="section-heading">
+            Your Journey to Success
+        </h2>
+
+        <p class="subtitle">
+            Every achievement is a step towards building your future.
+        </p>
+
+        <div class="journey-container">
+
+            <div class="journey-card">
+                <div class="journey-icon">🎓</div>
+
+                <h3>Graduation</h3>
+
+                <p>
+                    Begin your professional journey with your
+                    academic knowledge and achievements.
+                </p>
+            </div>
+
+            <div class="journey-card">
+                <div class="journey-icon">💡</div>
+
+                <h3>Skill Development</h3>
+
+                <p>
+                    Build technical and professional skills
+                    to prepare yourself for opportunities.
+                </p>
+            </div>
+
+            <div class="journey-card">
+                <div class="journey-icon">💼</div>
+
+                <h3>Internship</h3>
+
+                <p>
+                    Gain practical experience and understand
+                    how your skills work in real environments.
+                </p>
+            </div>
+
+            <div class="journey-card">
+                <div class="journey-icon">🚀</div>
+
+                <h3>Career Growth</h3>
+
+                <p>
+                    Showcase your achievements and move
+                    towards your professional goals.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="features" id="features">
+
+        <h2 class="section-heading">
+            Build Your Student Portfolio
+        </h2>
+
+        <p class="subtitle">
+            Manage your important student information in one place.
+        </p>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">👤</div>
+
+                <h3>Personal Profile</h3>
+
+                <p>
+                    Store and update your personal and academic
+                    information with your profile photo.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+
+                <h3>Skills Management</h3>
+
+                <p>
+                    Add, update and manage your technical
+                    and professional skills.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏢</div>
+
+                <h3>Internship Details</h3>
+
+                <p>
+                    Maintain your internship company,
+                    role and experience details.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+
+                <h3>Certificates</h3>
+
+                <p>
+                    Organize your certifications and
+                    academic achievements.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+
+        <h2>Ready to Build Your Future?</h2>
+
+        <p>
+            Start organizing your achievements and create
+            your student portfolio today.
+        </p>
+
+        <a href="{{ url_for('register') }}">
+            Get Started Now →
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>
+            © 2026 Smart Student Internship & Skill Portfolio
+            Management System. All Rights Reserved.
+        </p>
+    </footer>
+
+</body>
+</html>
+```

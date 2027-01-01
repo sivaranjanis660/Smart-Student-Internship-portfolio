@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Students | Student Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #263248;
+        }
+
+        header {
+            background: #182b49;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 22px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #182b49;
+            margin-bottom: 8px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .search-box form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        input {
+            flex: 1;
+            min-width: 200px;
+            padding: 13px;
+            border: 1px solid #d5dce8;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button, .clear-btn {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #2456a6;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .clear-btn {
+            background: #64748b;
+        }
+
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .student-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .student-card h3 {
+            color: #182b49;
+            margin-bottom: 15px;
+        }
+
+        .student-card p {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .delete-section {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .delete-section input {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .delete-btn {
+            width: 100%;
+            background: #dc3545;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #2456a6;
+            text-decoration: none;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Student Portfolio</h2>
+
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Find Students</h1>
+        <p>Search students based on their technical skills.</p>
+    </div>
+
+    <div class="search-box">
+
+        <form action="{{ url_for('students') }}" method="GET">
+
+            <input
+                type="text"
+                name="skill"
+                placeholder="Search skill (Python, Java, SQL...)"
+                value="{{ skill_search }}"
+            >
+
+            <button type="submit">Search</button>
+
+            <a href="{{ url_for('students') }}" class="clear-btn">
+                Clear
+            </a>
+
+        </form>
+
+    </div>
+
+    {% if students %}
+
+    <div class="student-grid">
+
+        {% for student in students %}
+
+        <div class="student-card">
+
+            <h3>{{ student['name'] }}</h3>
+
+            <p>
+                <strong>Student ID:</strong>
+                {{ student['id'] }}
+            </p>
+
+            <p>
+                <strong>Department:</strong>
+                {{ student['department'] or 'Not added' }}
+            </p>
+
+            <p>
+                <strong>Year:</strong>
+                {{ student['year'] or 'Not added' }}
+            </p>
+
+            <p>
+                <strong>Skills:</strong>
+                {{ student['skills'] or 'No skills added' }}
+            </p>
+
+            {% if student['id'] != session['student_id'] %}
+
+            <div class="delete-section">
+
+                <form
+                    action="{{ url_for('delete_student', student_id=student['id']) }}"
+                    method="POST"
+                    onsubmit="return confirm('Are you sure? This will permanently delete this student and their related records.');"
+                >
+
+                    <input
+                        type="password"
+                        name="admin_key"
+                        placeholder="Enter delete key"
+                        required
+                    >
+
+                    <button type="submit" class="delete-btn">
+                        Delete Account
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        <h3>No students found!</h3>
+        <p>Try searching with another skill.</p>
+    </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
+
+

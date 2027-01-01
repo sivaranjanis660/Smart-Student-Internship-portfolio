@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Certificate</title>
+</head>
+<body>
+
+    <h2>Edit Certificate</h2>
+
+    <form method="POST">
+
+        <label>Certificate Name:</label><br>
+        <input type="text"
+               name="certificate_name"
+               value="{{ certificate['certificate_name'] }}"
+               required>
+        <br><br>
+
+        <label>Issuer / Platform:</label><br>
+        <input type="text"
+               name="issuer"
+               value="{{ certificate['issuer'] }}"
+               required>
+        <br><br>
+
+        <label>Year:</label><br>
+        <input type="text"
+               name="year"
+               value="{{ certificate['year'] }}"
+               required>
+        <br><br>
+
+        <button type="submit">Update Certificate</button>
+
+    </form>
+
+    <br>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

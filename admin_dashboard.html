@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #26354d;
+        }
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            position: fixed;
+            background: #142d4e;
+            color: white;
+            padding: 30px 18px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #dce7f5;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar a:hover {
+            background: #294e78;
+        }
+
+        .logout {
+            background: #b93645;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .main {
+            margin-left: 245px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #173b67;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #173b67, #3476b8);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #e1edfa;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #3476b8;
+        }
+
+        .card h3 {
+            color: #68758a;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            color: #173b67;
+            font-size: 32px;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-top: 30px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .section h2 {
+            color: #173b67;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2463a5;
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 7px;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #173b67;
+        }
+
+        @media(max-width: 750px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .sidebar a {
+                display: inline-block;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <div class="logo">
+            ADMIN PANEL
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}">
+            🏠 Dashboard
+        </a>
+
+        <a href="{{ url_for('admin_students') }}">
+            👨‍🎓 Manage Students
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="logout">
+            Logout
+        </a>
+
+    </div>
+
+
+    <div class="main">
+
+        <div class="topbar">
+            <h1>Admin Dashboard</h1>
+            <span>Welcome, Admin 👋</span>
+        </div>
+
+
+        <div class="welcome">
+
+            <h2>Welcome to Admin Panel!</h2>
+
+            <p>
+                Monitor student registrations, internships,
+                skills and certifications.
+            </p>
+
+        </div>
+
+
+        <div class="stats">
+
+            <div class="card">
+                <h3>👨‍🎓 Total Students</h3>
+                <h2>{{ total_students }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>💼 Total Internships</h3>
+                <h2>{{ total_internships }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>📜 Total Certificates</h3>
+                <h2>{{ total_certificates }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>💡 Total Skills</h3>
+                <h2>{{ total_skills }}</h2>
+            </div>
+
+        </div>
+
+
+        <div class="section">
+
+            <h2>Student Management</h2>
+
+            <p>
+                View registered students and their portfolio details.
+            </p>
+
+            <a href="{{ url_for('admin_students') }}" class="btn">
+                View All Students
+            </a>
+
+        </div>
+
+
+        <div class="section">
+
+            <h2>Admin Information</h2>
+
+            <p>
+                You are logged in as an administrator.
+            </p>
+
+            <p>
+                Use the sidebar to manage student records.
+            </p>
+
+        </div>
+
+
+        <p style="text-align:center; color:#8994a5; padding:25px;">
+            © 2026 Student Portfolio Management System
+        </p>
+
+    </div>
+
+</body>
+</html>
